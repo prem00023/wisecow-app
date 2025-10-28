@@ -1,0 +1,19 @@
+FROM ubuntu:24.04
+
+RUN apt-get update && \
+    apt-get install -y fortune cowsay netcat-openbsd && \
+    apt-get clean
+
+COPY wisecow.sh /usr/local/bin/wisecow.sh
+
+RUN chmod +x /usr/local/bin/wisecow.sh
+
+RUN sed -i 's/\r$//' /usr/local/bin/wisecow.sh
+
+RUN ln -s /usr/games/fortune /usr/local/bin/fortune && \
+    ln -s /usr/games/cowsay /usr/local/bin/cowsay
+    
+# Open port 4499 for the service
+EXPOSE 4499
+
+CMD ["/usr/local/bin/wisecow.sh"]
